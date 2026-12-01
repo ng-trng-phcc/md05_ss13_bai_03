@@ -1,0 +1,43 @@
+ABSENT: /sys/fs/bcachefs
+ABSENT: /sys/class/net/bonding_masters
+-r--r--r-- 1 root root 0 Dec  1 19:28 /proc/sys/net/netfilter/nf_conntrack_count
+drwxr-xr-x 3 root root 0 Dec  1 17:59 /sys/devices/system/edac/mc
+power
+subsystem
+uevent
+ABSENT: /sys/class/fc_host
+ABSENT: /sys/class/infiniband
+ABSENT: /proc/net/ip_vs
+ABSENT: /proc/sys/kernel/hung_task_detect_count
+ABSENT: /proc/net/rpc/nfs
+ABSENT: /proc/net/rpc/nfsd
+ABSENT: /sys/class/nvme
+ABSENT: /sys/class/scsi_tape
+ABSENT: /proc/spl/kstat/zfs
+node_scrape_collector_success{collector="bcachefs"} 0
+node_scrape_collector_success{collector="bonding"} 0
+node_scrape_collector_success{collector="conntrack"} 0
+node_scrape_collector_success{collector="cpu"} 1
+node_scrape_collector_success{collector="cpufreq"} 1
+node_scrape_collector_success{collector="diskstats"} 1
+node_scrape_collector_success{collector="edac"} 0
+node_scrape_collector_success{collector="fibrechannel"} 0
+node_scrape_collector_success{collector="filesystem"} 1
+node_scrape_collector_success{collector="infiniband"} 0
+node_scrape_collector_success{collector="ipvs"} 0
+node_scrape_collector_success{collector="kernel_hung"} 0
+node_scrape_collector_success{collector="meminfo"} 1
+node_scrape_collector_success{collector="netdev"} 1
+node_scrape_collector_success{collector="netstat"} 1
+node_scrape_collector_success{collector="nfs"} 0
+node_scrape_collector_success{collector="nfsd"} 0
+node_scrape_collector_success{collector="nvme"} 0
+node_scrape_collector_success{collector="schedstat"} 1
+node_scrape_collector_success{collector="sockstat"} 1
+node_scrape_collector_success{collector="stat"} 1
+node_scrape_collector_success{collector="tapestats"} 0
+node_scrape_collector_success{collector="timex"} 1
+node_scrape_collector_success{collector="uname"} 1
+node_scrape_collector_success{collector="vmstat"} 1
+node_scrape_collector_success{collector="zfs"} 0
+uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)

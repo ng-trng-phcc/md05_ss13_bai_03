@@ -1,0 +1,4 @@
+Checking /etc/prometheus/prometheus.yml
+ SUCCESS: /etc/prometheus/prometheus.yml is valid prometheus config file syntax
+
+ID=3e9b5b4a25c7e0427b9c03f730e29d36c9506025a666f978e85fe744f415cb8a Volumes=[{"Destination":"/prometheus","Driver":"local","Mode":"rw","Name":"ss13-bai-01_prometheus-data","Propagation":"","RW":true,"Source":"/var/lib/docker/volumes/ss13-bai-01_prometheus-data/_data","Type":"volume"},{"Destination":"/etc/prometheus/prometheus.yml","Mode":"ro","Propagation":"rprivate","RW":false,"Source":"/home/deploy/ss13-bai-01/prometheus/prometheus.yml","Type":"bind"}]

@@ -1,0 +1,23 @@
+name: ss13-node-monitoring
+services:
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:${NODE_EXPORTER_VERSION:?Set verified version in .env}
+    container_name: ss13-node-exporter
+    network_mode: host
+    pid: host
+    uts: host
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    command:
+      - '--path.procfs=/host-proc'
+      - '--path.sysfs=/host-sys'
+      - '--path.rootfs=/host'
+      - '--web.listen-address=${NODE_EXPORTER_BIND_IP:?Set verified private host-gateway in .env}:9100'
+    volumes:
+      - '/proc:/host-proc:ro'
+      - '/sys:/host-sys:ro'
+      - '/:/host:ro,rslave'

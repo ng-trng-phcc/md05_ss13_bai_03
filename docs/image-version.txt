@@ -1,0 +1,7 @@
+Image=["quay.io/prometheus/node-exporter@sha256:011e2d12c5bff759b90804bda642664775d7b4b127bf5148539bb82d3f590bb7"] User=nobody
+node_exporter, version 1.13.1 (branch: HEAD, revision: 0192dd896337e6eeb5935024cd5d8aec431caf3a)
+  build user:       root@d3f5950ebf9a
+  build date:       20261119-17:46:47
+  go version:       go1.27.4
+  platform:         linux/amd64
+  tags:             unknown

@@ -1,0 +1,12 @@
+Connecting to host.docker.internal:9100 (172.17.0.1:9100)
+  HTTP/1.1 200 OK
+  Content-Type: text/plain; version=0.0.4; charset=utf-8; escaping=underscores
+  Vary: Accept
+  Vary: Accept-Encoding
+  Date: Tue, 01 Dec 2026 19:29:05 GMT
+  Connection: close
+  Transfer-Encoding: chunked
+  
+saving to '/dev/null'
+null                 100% |********************************| 71901  0:00:00 ETA
+'/dev/null' saved

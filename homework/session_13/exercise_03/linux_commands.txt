@@ -1,0 +1,261 @@
+MD05 / SS13 / Bài 03 — lệnh thực thi (Asia/Ho_Chi_Minh, 02-12-2026)
+HOST = openSUSE workstation; GUEST = Ubuntu VM via rikkei-deploy / rikkei-staging.
+CONTAINER = commands run by docker exec/run on the Ubuntu Docker host.
+Only assignment commands; no credentials or unrelated shell history.
+
+PREFLIGHT / DISCOVERY (read-only)
+[HOST] virsh -c qemu:///system list --all
+[HOST] ss -ltnp '( sport = :9090 or sport = :9100 )'
+[HOST] gh auth status
+[HOST] gh api repos/ng-trng-phcc/md05_ss13_bai_03 --jq .html_url
+[HOST] gh api repos/prometheus/node_exporter/releases/latest --jq '{tag_name,published_at,prerelease,draft,html_url}'
+[HOST] Read official documentation via HTTPS:
+  https://github.com/prometheus/node_exporter
+  https://prometheus.io/docs/guides/node-exporter/
+  https://prometheus.io/docs/operating/security/
+[GUEST] hostname; hostname -I; whoami; uname -a; nproc; free -b; df -B1 /
+[GUEST] ip -br address; ip -br link; cat /proc/meminfo; cat /proc/loadavg; grep '^btime' /proc/stat
+[GUEST] ss -ltnp '( sport = :8080 or sport = :9090 or sport = :9100 )'
+[GUEST] docker --version; docker compose version; docker ps
+[GUEST] docker inspect ss13-bai01-prometheus (selected Config/Image/Labels/Mounts/Networks only)
+[CONTAINER] docker exec ss13-bai01-prometheus cat /etc/hosts
+[GUEST] curl -fsS http://127.0.0.1:9090/api/v1/targets
+[GUEST] curl -fsS http://127.0.0.1:8080/actuator/health
+[GUEST] cat /home/deploy/ss13-bai-01/prometheus/prometheus.yml
+[GUEST] docker network inspect ss13-bai-01_default --format '{{.Id}} {{json .IPAM.Config}}'
+[GUEST] ip route; df -T /; ps -eo pid,user,args | grep '[j]ava'
+[GUEST admin] sudo -n ufw status verbose; sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER
+[GUEST admin] sudo -n sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowtcpforwarding) '
+[HOST] curl -fsS http://127.0.0.1:9090/-/ready
+[HOST] git -C /home/white_ember/DevOps-Lab/md05_ss13_bai_01 status --porcelain
+
+Subsequent commands are timestamped before execution below.
+
+[HOST] 2026-12-02T02:25:58.405553+07:00
+ssh rikkei-deploy "bash -s" <<'EOF' > docs/preflight.txt
+hostname; uname -a; nproc; free -b; df -B1 /; df -T /; ip -br address; ip -br link
+cat /proc/meminfo; cat /proc/loadavg; grep "^btime" /proc/stat
+docker --version; docker compose version
+ss -ltnp "( sport = :8080 or sport = :9090 or sport = :9100 )"
+docker inspect ss13-bai01-prometheus --format "ID={{.Id}} Image={{.Config.Image}} Labels={{json .Config.Labels}} Mounts={{json .Mounts}} Networks={{json .NetworkSettings.Networks}}"
+EOF
+ssh rikkei-deploy "curl -fsS http://127.0.0.1:9090/api/v1/targets" > docs/targets-before.json
+ssh rikkei-staging "sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER" > docs/docker-firewall-before.txt
+ssh rikkei-staging "sudo -n ufw status numbered" > docs/ufw-before.txt
+ssh rikkei-deploy "mkdir -p /home/deploy/ss13-bai-03/backups /home/deploy/ss13-bai-03/scripts"
+scp docker-compose.yml .env.example rikkei-deploy:/home/deploy/ss13-bai-03/
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-03 && cp .env.example .env && docker compose config -q && docker compose pull"
+
+[HOST] 2026-12-02T02:28:13.078145+07:00
+chmod +x scripts/*.sh scripts/*.py
+scp scripts/* rikkei-deploy:/home/deploy/ss13-bai-03/scripts/
+ssh rikkei-deploy "docker image inspect quay.io/prometheus/node-exporter:v1.13.1 --format 'Image={{json .RepoDigests}} User={{.Config.User}}'; docker run --rm --network none quay.io/prometheus/node-exporter:v1.13.1 --version" > docs/image-version.txt
+ssh rikkei-deploy "docker run --rm --network none quay.io/prometheus/node-exporter:v1.13.1 --help" > docs/exporter-help.txt 2>&1
+for flag in path.procfs path.sysfs path.rootfs web.listen-address; do grep -F -- "--$flag" docs/exporter-help.txt; done
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-03 && docker compose config -q && docker compose up -d && docker compose ps && docker compose logs --tail=50" > docs/deployment.txt 2>&1
+ssh rikkei-deploy "docker inspect ss13-node-exporter --format 'User={{.Config.User}} Network={{.HostConfig.NetworkMode}} PID={{.HostConfig.PidMode}} UTS={{.HostConfig.UTSMode}} Privileged={{.HostConfig.Privileged}} CapAdd={{json .HostConfig.CapAdd}} CapDrop={{json .HostConfig.CapDrop}} ReadOnly={{.HostConfig.ReadonlyRootfs}} Restart={{.HostConfig.RestartPolicy.Name}} Mounts={{json .Mounts}}'; ss -ltnp '( sport = :9100 )'; pgrep -af '^/bin/node_exporter'" | tee docs/runtime-inspect.txt
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-03/scripts/host-compare.py" | tee docs/host-comparison.txt
+
+
+[HOST] 2026-12-02T02:29:00.717386+07:00
+ssh rikkei-deploy 'docker exec ss13-bai01-prometheus wget -T 3 -S -O /dev/null http://host.docker.internal:9100/metrics' > docs/connectivity-before-rule.txt 2>&1 || test $? -eq 1
+ssh rikkei-staging "sudo -n /home/deploy/ss13-bai-03/scripts/firewall.sh apply" | tee docs/firewall-apply.txt
+ssh rikkei-deploy 'docker exec ss13-bai01-prometheus wget -T 3 -S -O /dev/null http://host.docker.internal:9100/metrics' > docs/connectivity-after-rule.txt 2>&1
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-03/scripts/extend-prometheus.py" | tee docs/prometheus-reload.txt
+scp rikkei-deploy:/home/deploy/ss13-bai-03/prometheus.yml prometheus.yml
+ssh rikkei-deploy "docker logs --since 10m ss13-node-exporter" > docs/exporter-logs.txt 2>&1
+cat docs/image-version.txt
+cat docs/connectivity-before-rule.txt
+
+
+[HOST] 2026-12-02T02:29:45.000824+07:00
+ssh rikkei-deploy "/home/deploy/ss13-bai-03/scripts/verify.sh" | tee docs/verification-initial.txt
+ssh rikkei-deploy "curl -fsS http://127.0.0.1:9090/api/v1/targets" > docs/targets-after.json
+ssh rikkei-staging "sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER" > docs/docker-firewall-after.txt
+diff -u docs/docker-firewall-before.txt docs/docker-firewall-after.txt
+ssh rikkei-staging "sudo -n ufw status numbered; sudo -n grep -n -A 4 -B 1 ss13-bai03 /etc/ufw/user.rules; sudo -n sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowtcpforwarding) '" > docs/security-after.txt
+ssh rikkei-deploy "docker logs --since 15m ss13-node-exporter" 2>&1 | grep -E "ERROR|WARN|collector|error" | tail -n 25
+
+[HOST] 2026-12-02T02:29:45.002080+07:00
+set +e
+curl --noproxy "*" --connect-timeout 5 --max-time 10 -sS -o /tmp/opencode/ss13-bai03/external-body.txt -w "HTTP=%{http_code} remote=%{remote_ip}:%{remote_port}\n" http://192.168.122.187:9100/metrics > docs/external-security.txt 2>&1
+rc=$?
+printf "curl exit code=%s\n" "$rc" >> docs/external-security.txt
+cat docs/external-security.txt
+if [ "$rc" -eq 0 ]; then exit 1; fi
+ssh -o BatchMode=yes -o ConnectTimeout=5 rikkei-deploy "echo SSH_STILL_ACCESSIBLE; curl -fsS http://127.0.0.1:8080/actuator/health"
+
+[HOST] 2026-12-02T02:31:22.493888+07:00
+scp scripts/query-metrics.py rikkei-deploy:/home/deploy/ss13-bai-03/scripts/
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-03/scripts/query-metrics.py" | tee docs/promql-results.txt
+ssh rikkei-deploy "bash -s" <<'EOF' > docs/collector-diagnostics.txt
+for path in /sys/fs/bcachefs /sys/class/net/bonding_masters /proc/sys/net/netfilter/nf_conntrack_count /sys/devices/system/edac/mc /sys/class/fc_host /sys/class/infiniband /proc/net/ip_vs /proc/sys/kernel/hung_task_detect_count /proc/net/rpc/nfs /proc/net/rpc/nfsd /sys/class/nvme /sys/class/scsi_tape /proc/spl/kstat/zfs; do
+  if [ -e "$path" ]; then ls -ld "$path"; if [ -d "$path" ]; then ls "$path" | head -n 4; fi; else echo "ABSENT: $path"; fi
+done
+curl --noproxy "*" -fsS http://172.17.0.1:9100/metrics | grep -E "^node_scrape_collector_success.*(bcachefs|bonding|conntrack|edac|fibrechannel|infiniband|ipvs|kernel_hung|nfs|nvme|tapestats|zfs|timex|cpu|meminfo|filesystem|netdev|uname|stat)"
+docker exec ss13-node-exporter id
+EOF
+ssh rikkei-deploy "bash -s" <<'EOF' | tee docs/restart-test.txt
+set -eu
+cd /home/deploy/ss13-bai-03
+BEFORE_ID=$(docker inspect -f {{.Id}} ss13-node-exporter)
+BEFORE_RESTARTS=$(docker inspect -f {{.RestartCount}} ss13-node-exporter)
+echo "Exporter ID before=$BEFORE_ID; RestartCount before=$BEFORE_RESTARTS"
+docker compose restart node-exporter
+# A bounded readiness check after an intentional restart, not a simulated target.
+for attempt in $(seq 1 20); do
+  if curl --noproxy "*" -fsS http://172.17.0.1:9100/metrics > /dev/null; then break; fi
+  sleep 1
+done
+curl --noproxy "*" -fsS -o /dev/null -w Exporter
+
+[HOST] 2026-12-02T02:32:45.723476+07:00
+chmod +x scripts/restart-test.sh
+scp scripts/restart-test.sh rikkei-deploy:/home/deploy/ss13-bai-03/scripts/
+ssh rikkei-deploy /home/deploy/ss13-bai-03/scripts/restart-test.sh | tee docs/restart-test.txt
+ssh rikkei-staging "sudo -n /home/deploy/ss13-bai-03/scripts/firewall.sh apply" > docs/firewall-idempotence.txt
+ssh rikkei-staging "sudo -n ufw status numbered" > docs/ufw-after.txt
+cat docs/firewall-idempotence.txt
+cat docs/collector-diagnostics.txt
+
+[HOST] 2026-12-02T02:33:21.346871+07:00
+ssh rikkei-deploy "bash -s" <<'EOF' > docs/namespaces.txt
+PID=$(docker inspect -f {{.State.Pid}} ss13-node-exporter)
+echo "Exporter host PID=$PID"
+echo "Guest init namespace links:"; ls -l /proc/1/ns/{pid,net,uts}
+echo "Exporter namespace links (through container /proc):"
+docker exec ss13-node-exporter sh -c "ls -l /proc/self/ns/pid /proc/self/ns/net /proc/self/ns/uts; id; grep -E '^(CapEff|CapBnd|NoNewPrivs):' /proc/self/status"
+echo "Optional conntrack paths seen as nobody:"
+docker exec ss13-node-exporter sh -c "ls -l /host-proc/sys/net/netfilter/nf_conntrack*; cat /host-proc/sys/net/netfilter/nf_conntrack_count; cat /host-proc/sys/net/netfilter/nf_conntrack_max"
+EOF
+cat docs/namespaces.txt
+
+[HOST] 2026-12-02T02:33:57.647884+07:00
+ssh rikkei-staging "sudo -n readlink /proc/1/ns/pid /proc/1/ns/net /proc/1/ns/uts; sudo -n ls -l /proc/net/stat/nf_conntrack" > docs/host-namespace-reference.txt 2>&1 || true
+ssh rikkei-deploy "docker exec ss13-node-exporter sh -c 'ls -l /host-proc/net/stat/nf_conntrack; ls -ld /run/udev/data /host/run/udev/data'" > docs/optional-paths.txt 2>&1 || true
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-03/scripts/query-metrics.py" | tee docs/promql-results.txt
+command -v code kitty firefox grim tesseract
+hyprctl -j activeworkspace
+cat /home/deploy/ss13-bai-03/.env 2>/dev/null || true
+
+[HOST] 2026-12-02T02:36:01.756486+07:00
+python3 /tmp/opencode/ss13-bai03/capture.py code 01_node_exporter_compose.png "$PWD/docker-compose.yml"
+python3 /tmp/opencode/ss13-bai03/capture.py kitty 02_node_exporter_running.png /tmp/opencode/ss13-bai03/evidence-running.sh
+python3 /tmp/opencode/ss13-bai03/capture.py kitty 03_prometheus_node_job.png /tmp/opencode/ss13-bai03/evidence-prometheus-config.sh
+python3 /tmp/opencode/ss13-bai03/capture.py browser 04_prometheus_targets_up.png targets
+python3 /tmp/opencode/ss13-bai03/capture.py browser 05_cpu_metrics.png '100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))'
+python3 /tmp/opencode/ss13-bai03/capture.py browser 06_memory_metrics.png '100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})'
+python3 /tmp/opencode/ss13-bai03/capture.py browser 07_disk_metrics.png '100 * (1 - node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"})'
+python3 /tmp/opencode/ss13-bai03/capture.py kitty 08_host_metrics_comparison.png /tmp/opencode/ss13-bai03/evidence-comparison.sh
+python3 /tmp/opencode/ss13-bai03/capture.py kitty 09_port_9100_blocked.png /tmp/opencode/ss13-bai03/evidence-security.sh
+
+[HOST] 2026-12-02T02:36:49.631627+07:00
+cat docs/host-namespace-reference.txt docs/optional-paths.txt
+ssh rikkei-deploy "docker exec ss13-node-exporter sh -c 'grep -E \" /host($|/| )| /host-proc | /host-sys \" /proc/self/mountinfo | head -n 12'" > docs/mount-options.txt
+ssh rikkei-deploy "python3 /home/deploy/ss13-bai-03/scripts/query-metrics.py" > docs/promql-results.txt
+ssh rikkei-deploy "curl -fsS http://127.0.0.1:9090/api/v1/targets" > docs/targets-final.json
+ssh rikkei-deploy "docker inspect ss13-node-exporter --format '{{json .State}}'" > docs/exporter-state.json
+ssh rikkei-deploy "stat -c 'active inode=%i path=%n' /home/deploy/ss13-bai-01/prometheus/prometheus.yml; ls -l /home/deploy/ss13-bai-03/backups; docker volume ls; docker ps --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'" > docs/final-runtime.txt
+cat docs/promql-results.txt
+
+[HOST] 2026-12-02T02:43:04.560883+07:00
+chmod +x scripts/*.sh scripts/*.py
+scp scripts/restore-prometheus.py rikkei-deploy:/home/deploy/ss13-bai-03/scripts/
+cp /tmp/opencode/ss13-bai03/evidence-*.sh scripts/
+python3 - <<'PY'
+import ast, hashlib, re
+from pathlib import Path
+from PIL import Image
+for p in Path("scripts").glob("*.py"):
+    ast.parse(p.read_text())
+root=Path("homework/session_13/exercise_03")
+assert len(list(root.glob("*.png"))) == 9
+for p in root.glob("*.png"):
+    with Image.open(p) as image:
+        image.verify()
+    with Image.open(p) as image:
+        assert image.size == (2560,1440)
+(root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+p.name+"\n" for p in sorted(root.glob("*.png"))))
+print((root/"SHA256SUMS").read_text())
+for p in [Path("README.md"),Path("docker-compose.yml"),Path("prometheus.yml"),*Path("scripts").glob("*")]:
+    assert not re.search(r"gh[pousr]_[A-Za-z0-9]{20,}|BEGIN .*PRIVATE KEY",p.read_text()),p
+PY
+for script in scripts/*.sh; do bash -n "$script"; done
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-03 && docker compose config -q && /home/deploy/ss13-bai-03/scripts/verify.sh" | tee docs/verification-final.txt
+ssh rikkei-deploy "docker exec ss13-bai01-prometheus promtool check config /etc/prometheus/prometheus.yml; docker inspect ss13-bai01-prometheus --format 'ID={{.Id}} Volumes={{json .Mounts}}'" > docs/prometheus-final-inspect.txt
+ssh rikkei-staging "sudo -n iptables -S SS10_UFW_DOCKER; sudo -n iptables -S DOCKER-USER" > docs/docker-firewall-after.txt
+diff -u docs/docker-firewall-before.txt docs/docker-firewall-after.txt
+git -C /home/white_ember/DevOps-Lab/md05_ss13_bai_01 status --porcelain
+git -C /home/white_ember/DevOps-Lab/md05_ss13_bai_02 status --porcelain
+curl -fsS http://127.0.0.1:9090/-/ready
+
+
+[HOST] 2026-12-02T02:44:52.085506+07:00
+ssh rikkei-deploy "cd /home/deploy/ss13-bai-03 && docker compose config --format json" > /tmp/opencode/ss13-bai03/resolved-compose.json
+python3 - <<'PY'
+import json,re
+from pathlib import Path
+config=json.loads(Path("/tmp/opencode/ss13-bai03/resolved-compose.json").read_text())
+service=config["services"]["node-exporter"]
+assert config["name"]=="ss13-node-monitoring"
+assert service["image"]=="quay.io/prometheus/node-exporter:v1.13.1"
+assert service["network_mode"]=="host" and service["pid"]=="host" and service["uts"]=="host"
+assert not service.get("privileged",False) and not service.get("ports")
+assert all(m["read_only"] for m in service["volumes"])
+assert not any("docker.sock" in m["source"] for m in service["volumes"])
+for p in [Path("README.md"),*Path("monitoring").glob("*.md")]:
+    for relative in re.findall(r"\]\(([^)]+)\)",p.read_text()):
+        if "://" not in relative and not relative.startswith("#"):
+            assert (p.parent/relative).exists(),(p,relative)
+print("PASS: resolved Compose, mounts, pinned image and documentation links.")
+PY
+ssh rikkei-staging "sudo -n ufw status verbose; sudo -n sshd -T | grep -E '^(permitrootlogin|passwordauthentication|pubkeyauthentication|allowtcpforwarding) '; systemctl is-enabled ufw docker" > docs/security-final.txt
+ssh rikkei-deploy "ps -eo pid,user,args | grep '[j]ava'; docker ps --format '{{.Names}} {{.Image}} {{.Status}} {{.Ports}}'; ss -ltn '( sport = :8082 or sport = :9090 or sport = :9100 )'" >> docs/final-runtime.txt
+python3 - <<'PY'
+import json,subprocess,pathlib
+clients=json.loads(subprocess.check_output(["hyprctl","-j","clients"]))
+browser=int(pathlib.Path("/tmp/opencode/ss13-bai03/browser.pid").read_text())
+for client in clients:
+    if client["class"]=="ss13-bai03-evidence" or client["pid"]==browser or (client["pid"]==65474 and "docker-compose.yml" in client["title"]):
+        selector="address:"+client["address"]
+        subprocess.run(["hyprctl","dispatch",f"hl.dsp.window.close({{ window = \"{selector}\" }})"],check=True)
+PY
+git init -b main
+git config user.name "ng.trgg.phcc"
+git config user.email "phuockt04062005@gmail.com"
+gh repo create ng-trng-phcc/md05_ss13_bai_03 --public --source=. --remote=origin --description "MD05 SS13 Exercise 03: authentic Ubuntu host monitoring with containerized Node Exporter and existing Prometheus"
+
+[HOST] 2026-12-02T02:45:45.193328+07:00
+cat >> homework/session_13/exercise_03/linux_commands.txt <<'EOF'
+
+PUBLICATION — recorded before execution to preserve an identical committed/released journal.
+[HOST] git add -A
+[HOST] git diff --cached --check -- README.md monitoring scripts docker-compose.yml prometheus.yml .env.example .gitignore
+[HOST] git commit -m '02-12-26 | md05_ss13_bài_03'
+[HOST] git push -u origin main
+[HOST] git rev-parse HEAD; git ls-remote origin refs/heads/main
+[HOST] git tag ss13-bai-03; git push origin ss13-bai-03
+[HOST] gh release create ss13-bai-03 --verify-tag --title 'Session 13 - Exercise 03 - Node Exporter Infrastructure Monitoring' --notes-file /tmp/opencode/ss13-bai03/release-notes.md homework/session_13/exercise_03/*.png homework/session_13/exercise_03/linux_commands.txt docker-compose.yml prometheus.yml
+[HOST] gh release view ss13-bai-03 --json assets,url,tagName,name
+[HOST] gh release download ss13-bai-03 --dir /tmp/opencode/ss13-bai03/release-remote
+[HOST] Compared all 12 downloaded assets with local files using SHA-256.
+[HOST] git status --porcelain; git ls-remote origin refs/heads/main refs/tags/ss13-bai-03
+EOF
+git add -A
+git diff --cached --check -- README.md monitoring scripts docker-compose.yml prometheus.yml .env.example .gitignore
+git diff --cached --stat
+git ls-files "*.key" "*.pem" "*.qcow2" "*.tar" ".env"
+
+
+PUBLICATION — recorded before execution to preserve an identical committed/released journal.
+[HOST] git add -A
+[HOST] git diff --cached --check -- README.md monitoring scripts docker-compose.yml prometheus.yml .env.example .gitignore
+[HOST] git commit -m '02-12-26 | md05_ss13_bài_03'
+[HOST] git push -u origin main
+[HOST] git rev-parse HEAD; git ls-remote origin refs/heads/main
+[HOST] git tag ss13-bai-03; git push origin ss13-bai-03
+[HOST] gh release create ss13-bai-03 --verify-tag --title 'Session 13 - Exercise 03 - Node Exporter Infrastructure Monitoring' --notes-file /tmp/opencode/ss13-bai03/release-notes.md homework/session_13/exercise_03/*.png homework/session_13/exercise_03/linux_commands.txt docker-compose.yml prometheus.yml
+[HOST] gh release view ss13-bai-03 --json assets,url,tagName,name
+[HOST] gh release download ss13-bai-03 --dir /tmp/opencode/ss13-bai03/release-remote
+[HOST] Compared all 12 downloaded assets with local files using SHA-256.
+[HOST] git status --porcelain; git ls-remote origin refs/heads/main refs/tags/ss13-bai-03

@@ -1,0 +1,21 @@
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), allow (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+8080/tcp                   ALLOW IN    Anywhere                  
+8081/tcp                   DENY IN     Anywhere                  
+172.17.0.1 9100/tcp on br-1e9480ef8703 ALLOW IN    172.18.0.0/16              # ss13-bai03-node-scrape
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+8081/tcp (v6)              DENY IN     Anywhere (v6)             
+
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+allowtcpforwarding yes
+enabled
+enabled

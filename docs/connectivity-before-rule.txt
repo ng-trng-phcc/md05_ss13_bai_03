@@ -1,0 +1,2 @@
+Connecting to host.docker.internal:9100 (172.17.0.1:9100)
+wget: download timed out

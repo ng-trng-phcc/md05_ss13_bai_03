@@ -1,0 +1,4 @@
+User=nobody Network=host PID=host UTS=host Privileged=false CapAdd=null CapDrop=["ALL"] ReadOnly=true Restart=unless-stopped Mounts=[{"Type":"bind","Source":"/","Destination":"/host","Mode":"","RW":false,"Propagation":"rslave"},{"Type":"bind","Source":"/proc","Destination":"/host-proc","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"/sys","Destination":"/host-sys","Mode":"ro","RW":false,"Propagation":"rprivate"}]
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096      172.17.0.1:9100      0.0.0.0:*          
+11868 /bin/node_exporter --path.procfs=/host-proc --path.sysfs=/host-sys --path.rootfs=/host --web.listen-address=172.17.0.1:9100

@@ -1,0 +1,11 @@
+HTTP 200 text/plain; version=0.0.4; charset=utf-8; escaping=underscores http://172.17.0.1:9100/metrics
+CPU: guest nproc = 2 ; exporter CPU labels = ['0', '1'] MATCH
+RAM: /proc/meminfo 2010688 KiB x 1024 = 2058944512 bytes; exporter = 2058944512 MATCH
+ROOT: df /dev/vda1 ext4 size=20617822208 B; exporter {'device': '/dev/vda1', 'device_error': '', 'fstype': 'ext4', 'mountpoint': '/'} size=20617822208 MATCH
+Root availability varies with writes; use node_filesystem_avail_bytes (non-root available), not free_bytes.
+NETWORK guest: br-1e9480ef8703, docker0, enp1s0, lo, veth6517da9
+NETWORK exporter: br-1e9480ef8703, docker0, enp1s0, lo, veth6517da9 MATCH
+IDENTITY: staging-server 5.15.0-204-generic x86_64 MATCH (UTS host)
+BOOT guest /proc/stat = 1796147980 ; exporter = 1796147980 MATCH
+Collector failures (if any): [('bcachefs', 0.0), ('bonding', 0.0), ('conntrack', 0.0), ('edac', 0.0), ('fibrechannel', 0.0), ('infiniband', 0.0), ('ipvs', 0.0), ('kernel_hung', 0.0), ('nfs', 0.0), ('nfsd', 0.0), ('nvme', 0.0), ('tapestats', 0.0), ('zfs', 0.0)]
+PASS: monitored host is Ubuntu staging-server, NOT the physical openSUSE workstation.

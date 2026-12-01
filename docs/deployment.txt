@@ -1,0 +1,56 @@
+ Container ss13-node-exporter Creating 
+ Container ss13-node-exporter Created 
+ Container ss13-node-exporter Starting 
+ Container ss13-node-exporter Started 
+NAME                 IMAGE                                      COMMAND                  SERVICE         CREATED                  STATUS                  PORTS
+ss13-node-exporter   quay.io/prometheus/node-exporter:v1.13.1   "/bin/node_exporter …"   node-exporter   Less than a second ago   Up Less than a second   
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=bonding
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=btrfs
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=conntrack
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=cpu
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=cpufreq
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=diskstats
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=dmi
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=dmmultipath
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=edac
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=entropy
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=fibrechannel
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=filefd
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=filesystem
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=hwmon
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=infiniband
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=ipvs
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=kernel_hung
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=loadavg
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=mdadm
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=meminfo
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netclass
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netdev
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netstat
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nfs
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nfsd
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nvme
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=os
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=powersupplyclass
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=pressure
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=rapl
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=schedstat
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=selinux
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=sockstat
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=softnet
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=stat
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=tapestats
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=textfile
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=thermal_zone
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=time
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=timex
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=udp_queues
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=uname
+ss13-node-exporter  | time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=vmstat
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=watchdog
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=xfs
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=zfs
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=bootstrap.go:278 msg="Starting node_exporter" version="(version=1.13.1, branch=HEAD, revision=0192dd896337e6eeb5935024cd5d8aec431caf3a)"
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=bootstrap.go:279 msg="Build context" build_context="(go=go1.27.4, platform=linux/amd64, user=root@d3f5950ebf9a, date=20261119-17:46:47, tags=unknown)"
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=tls_config.go:395 msg="Listening on" address=172.17.0.1:9100
+ss13-node-exporter  | time=2026-12-01T19:28:15.682Z level=INFO source=tls_config.go:398 msg="TLS is disabled." http2=false address=172.17.0.1:9100

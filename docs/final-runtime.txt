@@ -1,0 +1,13 @@
+active inode=548596 path=/home/deploy/ss13-bai-01/prometheus/prometheus.yml
+total 4
+-rw-rw-r-- 1 deploy deploy 180 Dec  1 19:29 prometheus.before-node.20261201T192906Z.yml
+DRIVER    VOLUME NAME
+local     ss13-bai-01_prometheus-data
+ss13-node-exporter quay.io/prometheus/node-exporter:v1.13.1 Up 4 minutes 
+ss13-bai01-prometheus prom/prometheus:v3.16.0 Up About an hour 127.0.0.1:9090->9090/tcp
+   3674 deploy   java -jar /home/deploy/ss13-bai-01/scripts/../ecommerce-backend.jar
+ss13-node-exporter quay.io/prometheus/node-exporter:v1.13.1 Up 12 minutes 
+ss13-bai01-prometheus prom/prometheus:v3.16.0 Up 2 hours 127.0.0.1:9090->9090/tcp
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096      172.17.0.1:9100      0.0.0.0:*          
+LISTEN 0      4096       127.0.0.1:9090      0.0.0.0:*          

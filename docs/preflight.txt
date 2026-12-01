@@ -1,0 +1,79 @@
+staging-server
+Linux staging-server 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+2
+               total        used        free      shared  buff/cache   available
+Mem:      2058944512   457908224   291627008     1286144  1309409280  1424125952
+Swap:              0           0           0
+Filesystem       1B-blocks       Used   Available Use% Mounted on
+/dev/vda1      20617822208 3840770048 16760274944  19% /
+Filesystem     Type 1K-blocks    Used Available Use% Mounted on
+/dev/vda1      ext4  20134592 3750752  16367456  19% /
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             192.168.122.187/24 metric 100 fe80::5054:ff:febc:c44/64 
+docker0          DOWN           172.17.0.1/16 fe80::9092:34ff:fe18:fd5b/64 
+br-1e9480ef8703  UP             172.18.0.1/16 fe80::5005:9cff:fe7b:12c0/64 
+veth6517da9@if2  UP             fe80::4452:a8ff:fe46:4b8c/64 
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enp1s0           UP             52:54:00:bc:0c:44 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+docker0          DOWN           92:92:34:18:fd:5b <NO-CARRIER,BROADCAST,MULTICAST,UP> 
+br-1e9480ef8703  UP             52:05:9c:7b:12:c0 <BROADCAST,MULTICAST,UP,LOWER_UP> 
+veth6517da9@if2  UP             46:52:a8:46:4b:8c <BROADCAST,MULTICAST,UP,LOWER_UP> 
+MemTotal:        2010688 kB
+MemFree:          284792 kB
+MemAvailable:    1390748 kB
+Buffers:           33504 kB
+Cached:          1183368 kB
+SwapCached:            0 kB
+Active:           514808 kB
+Inactive:        1003196 kB
+Active(anon):       1156 kB
+Inactive(anon):   310304 kB
+Active(file):     513652 kB
+Inactive(file):   692892 kB
+Unevictable:       27632 kB
+Mlocked:           27632 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+Dirty:               400 kB
+Writeback:             0 kB
+AnonPages:        328820 kB
+Mapped:           289036 kB
+Shmem:              1256 kB
+KReclaimable:      61848 kB
+Slab:             106716 kB
+SReclaimable:      61848 kB
+SUnreclaim:        44868 kB
+KernelStack:        3760 kB
+PageTables:         4208 kB
+NFS_Unstable:          0 kB
+Bounce:                0 kB
+WritebackTmp:          0 kB
+CommitLimit:     1005344 kB
+Committed_AS:    1258808 kB
+VmallocTotal:   34359738367 kB
+VmallocUsed:       16456 kB
+VmallocChunk:          0 kB
+Percpu:             1432 kB
+HardwareCorrupted:     0 kB
+AnonHugePages:         0 kB
+ShmemHugePages:        0 kB
+ShmemPmdMapped:        0 kB
+FileHugePages:         0 kB
+FilePmdMapped:         0 kB
+HugePages_Total:       0
+HugePages_Free:        0
+HugePages_Rsvd:        0
+HugePages_Surp:        0
+Hugepagesize:       2048 kB
+Hugetlb:               0 kB
+DirectMap4k:      135024 kB
+DirectMap2M:     1961984 kB
+DirectMap1G:           0 kB
+0.01 0.03 0.00 1/233 11032
+btime 1796147980
+Docker version 29.10.1, build c48360f
+Docker Compose version v5.8.1
+State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:9090      0.0.0.0:*          
+LISTEN 0      100                *:8080            *:*    users:(("java",pid=3674,fd=9))
+ID=3e9b5b4a25c7e0427b9c03f730e29d36c9506025a666f978e85fe744f415cb8a Image=prom/prometheus:v3.16.0 Labels={"com.docker.compose.config-hash":"778106d3fecaa7d78dc7e7eafff1e67b018f8be9c5a3a0de6ea3b54493471c98","com.docker.compose.container-number":"1","com.docker.compose.depends_on":"","com.docker.compose.image":"sha256:89c1a644817e9ad70fa2af76c84898e327c1de7063735f962e8313b1e28672c3","com.docker.compose.oneoff":"False","com.docker.compose.project":"ss13-bai-01","com.docker.compose.project.config_files":"/home/deploy/ss13-bai-01/compose.yaml","com.docker.compose.project.working_dir":"/home/deploy/ss13-bai-01","com.docker.compose.service":"prometheus","com.docker.compose.version":"5.8.1","io.prometheus.image.variant":"busybox","maintainer":"The Prometheus Authors <prometheus-developers@googlegroups.com>","org.opencontainers.image.authors":"The Prometheus Authors","org.opencontainers.image.description":"The Prometheus monitoring system and time series database","org.opencontainers.image.documentation":"https://prometheus.io/docs","org.opencontainers.image.licenses":"Apache License 2.0","org.opencontainers.image.source":"https://github.com/prometheus/prometheus","org.opencontainers.image.title":"Prometheus","org.opencontainers.image.url":"https://github.com/prometheus/prometheus","org.opencontainers.image.vendor":"Prometheus"} Mounts=[{"Destination":"/prometheus","Driver":"local","Mode":"rw","Name":"ss13-bai-01_prometheus-data","Propagation":"","RW":true,"Source":"/var/lib/docker/volumes/ss13-bai-01_prometheus-data/_data","Type":"volume"},{"Destination":"/etc/prometheus/prometheus.yml","Mode":"ro","Propagation":"rprivate","RW":false,"Source":"/home/deploy/ss13-bai-01/prometheus/prometheus.yml","Type":"bind"}] Networks={"ss13-bai-01_default":{"Aliases":["ss13-bai01-prometheus","prometheus"],"DNSNames":["ss13-bai01-prometheus","prometheus","3e9b5b4a25c7"],"DriverOpts":null,"EndpointID":"fdcc07fa5db395065959e11f2a1cf9224d8356e646e6af1565d221bca0b79d0f","Gateway":"172.18.0.1","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"GwPriority":0,"IPAMConfig":null,"IPAddress":"172.18.0.2","IPPrefixLen":16,"IPv6Gateway":"","Links":null,"MacAddress":"6a:d9:9d:50:3c:33","NetworkID":"1e9480ef87035056617f50ff4640dda2112922d6c982bbb4d42d378ebf635e44"}}

@@ -1,0 +1,14 @@
+Action=apply; source=172.18.0.0/16; interface=br-1e9480ef8703; destination=172.17.0.1:9100/tcp
+Rule added
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+[ 2] 8080/tcp                   ALLOW IN    Anywhere                  
+[ 3] 8081/tcp                   DENY IN     Anywhere                  
+[ 4] 172.17.0.1 9100/tcp on br-1e9480ef8703 ALLOW IN    172.18.0.0/16              # ss13-bai03-node-scrape
+[ 5] 22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+[ 6] 8080/tcp (v6)              ALLOW IN    Anywhere (v6)             
+[ 7] 8081/tcp (v6)              DENY IN     Anywhere (v6)             
+

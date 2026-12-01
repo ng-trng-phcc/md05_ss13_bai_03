@@ -1,0 +1,8 @@
+-N SS10_UFW_DOCKER
+-A SS10_UFW_DOCKER -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+-A SS10_UFW_DOCKER -i enp1s0 -p tcp -m conntrack --ctorigdstport 8080 -j ACCEPT
+-A SS10_UFW_DOCKER -i enp1s0 -p tcp -m conntrack --ctorigdstport 8081 -j DROP
+-A SS10_UFW_DOCKER -i enp1s0 -j DROP
+-A SS10_UFW_DOCKER -j RETURN
+-N DOCKER-USER
+-A DOCKER-USER -j SS10_UFW_DOCKER

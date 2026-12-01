@@ -1,0 +1,4 @@
+pid:[4026531836]
+net:[4026531840]
+uts:[4026531838]
+ls: cannot access '/proc/net/stat/nf_conntrack': No such file or directory

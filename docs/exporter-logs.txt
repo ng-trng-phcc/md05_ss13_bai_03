@@ -1,0 +1,59 @@
+time=2026-12-01T19:28:15.680Z level=INFO source=diskstats_common.go:110 msg="Parsed flag --collector.diskstats.device-exclude" collector=diskstats flag=^(z?ram|loop|fd|(h|s|v|xv)d[a-z]|nvme\d+n\d+p)\d+$
+time=2026-12-01T19:28:15.681Z level=ERROR source=diskstats_linux.go:265 msg="Failed to open directory, disabling udev device properties" collector=diskstats path=/run/udev/data
+time=2026-12-01T19:28:15.681Z level=WARN source=nvme_linux.go:88 msg="The metric nvme_namespace_capacity_bytes is deprecated, and is planned to be removed in the next major version release. Please use nvme_namespace_size_bytes instead." collector=nvme
+time=2026-12-01T19:28:15.681Z level=INFO source=filesystem_common.go:263 msg="Parsed flag --collector.filesystem.mount-points-exclude" collector=filesystem flag=^/(dev|proc|run/credentials/.+|sys|var/lib/docker/.+|var/lib/containers/storage/.+)($|/)
+time=2026-12-01T19:28:15.681Z level=INFO source=filesystem_common.go:292 msg="Parsed flag --collector.filesystem.fs-types-exclude" collector=filesystem flag=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|erofs|sysfs|tracefs)$
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:131 msg="Enabled collectors"
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=arp
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=bcache
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=bcachefs
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=bonding
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=btrfs
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=conntrack
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=cpu
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=cpufreq
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=diskstats
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=dmi
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=dmmultipath
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=edac
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=entropy
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=fibrechannel
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=filefd
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=filesystem
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=hwmon
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=infiniband
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=ipvs
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=kernel_hung
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=loadavg
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=mdadm
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=meminfo
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netclass
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netdev
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=netstat
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nfs
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nfsd
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=nvme
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=os
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=powersupplyclass
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=pressure
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=rapl
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=schedstat
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=selinux
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=sockstat
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=softnet
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=stat
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=tapestats
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=textfile
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=thermal_zone
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=time
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=timex
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=udp_queues
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=uname
+time=2026-12-01T19:28:15.681Z level=INFO source=node_exporter.go:137 msg=vmstat
+time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=watchdog
+time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=xfs
+time=2026-12-01T19:28:15.682Z level=INFO source=node_exporter.go:137 msg=zfs
+time=2026-12-01T19:28:15.682Z level=INFO source=bootstrap.go:278 msg="Starting node_exporter" version="(version=1.13.1, branch=HEAD, revision=0192dd896337e6eeb5935024cd5d8aec431caf3a)"
+time=2026-12-01T19:28:15.682Z level=INFO source=bootstrap.go:279 msg="Build context" build_context="(go=go1.27.4, platform=linux/amd64, user=root@d3f5950ebf9a, date=20261119-17:46:47, tags=unknown)"
+time=2026-12-01T19:28:15.682Z level=INFO source=tls_config.go:395 msg="Listening on" address=172.17.0.1:9100
+time=2026-12-01T19:28:15.682Z level=INFO source=tls_config.go:398 msg="TLS is disabled." http2=false address=172.17.0.1:9100

@@ -1,0 +1,27 @@
+
+CPU utilization (%)
+100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[5m])))
+[{"metric": {"instance": "host.docker.internal:9100"}, "value": [1796153810.322, "2.4807017543861942"]}]
+
+RAM utilization (%)
+100 * (1 - node_memory_MemAvailable_bytes{job="node"} / node_memory_MemTotal_bytes{job="node"})
+[{"metric": {"instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.323, "31.747939013909665"]}]
+
+Root filesystem utilization (%)
+100 * (1 - node_filesystem_avail_bytes{job="node",mountpoint="/"} / node_filesystem_size_bytes{job="node",mountpoint="/"})
+[{"metric": {"device": "/dev/vda1", "fstype": "ext4", "instance": "host.docker.internal:9100", "job": "node", "mountpoint": "/"}, "value": [1796153810.325, "18.925101636030174"]}]
+
+System load (1m)
+node_load1{job="node"}
+[{"metric": {"__name__": "node_load1", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.326, "0.02"]}]
+
+Network RX (bytes/second)
+rate(node_network_receive_bytes_total{job="node",device!="lo"}[5m])
+[{"metric": {"device": "br-1e9480ef8703", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.327, "16315.035087719296"]}, {"metric": {"device": "docker0", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.327, "0"]}, {"metric": {"device": "enp1s0", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.327, "406.0912280701754"]}, {"metric": {"device": "veth6517da9", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.327, "16336.305263157892"]}]
+
+Network TX (bytes/second)
+rate(node_network_transmit_bytes_total{job="node",device!="lo"}[5m])
+[{"metric": {"device": "br-1e9480ef8703", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.328, "1974.2842105263155"]}, {"metric": {"device": "docker0", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.328, "0"]}, {"metric": {"device": "enp1s0", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.328, "16576.196491228067"]}, {"metric": {"device": "veth6517da9", "instance": "host.docker.internal:9100", "job": "node"}, "value": [1796153810.328, "1974.2842105263155"]}]
+
+Actual sample count in the 5-minute idle-CPU rate window:
+[{"metric": {"cpu": "0", "instance": "host.docker.internal:9100", "job": "node", "mode": "idle"}, "value": [1796153810.328, "20"]}, {"metric": {"cpu": "1", "instance": "host.docker.internal:9100", "job": "node", "mode": "idle"}, "value": [1796153810.328, "20"]}]

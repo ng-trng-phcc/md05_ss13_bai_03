@@ -1,0 +1,66 @@
+Exporter host PID=13480
+Guest init namespace links:
+lrwxrwxrwx 1 root root 0 Dec  1 19:33 /proc/1/ns/net
+lrwxrwxrwx 1 root root 0 Dec  1 18:03 /proc/1/ns/pid
+lrwxrwxrwx 1 root root 0 Dec  1 19:33 /proc/1/ns/uts
+Exporter namespace links (through container /proc):
+lrwxrwxrwx    1 nobody   nobody           0 Dec  1 19:33 /proc/self/ns/net -> net:[4026531840]
+lrwxrwxrwx    1 nobody   nobody           0 Dec  1 19:33 /proc/self/ns/pid -> pid:[4026531836]
+lrwxrwxrwx    1 nobody   nobody           0 Dec  1 19:33 /proc/self/ns/uts -> uts:[4026531838]
+uid=65534(nobody) gid=65534(nobody) groups=65534(nobody)
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+NoNewPrivs:	1
+Optional conntrack paths seen as nobody:
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_acct
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_buckets
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_checksum
+-r--r--r--    1 root     root             0 Dec  1 19:28 /host-proc/sys/net/netfilter/nf_conntrack_count
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_loose
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_closereq
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_closing
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_open
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_partopen
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_request
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_respond
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_dccp_timeout_timewait
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_events
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_expect_max
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_frag6_high_thresh
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_frag6_low_thresh
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_frag6_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_generic_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_gre_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_gre_timeout_stream
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_helper
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_icmp_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_icmpv6_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_log_invalid
+-rw-r--r--    1 root     root             0 Dec  1 19:28 /host-proc/sys/net/netfilter/nf_conntrack_max
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_closed
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_cookie_echoed
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_cookie_wait
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_established
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_heartbeat_sent
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_shutdown_ack_sent
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_shutdown_recd
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_sctp_timeout_shutdown_sent
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_be_liberal
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_ignore_invalid_rst
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_loose
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_max_retrans
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_close
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_close_wait
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_established
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_fin_wait
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_last_ack
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_max_retrans
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_syn_recv
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_syn_sent
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_time_wait
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_tcp_timeout_unacknowledged
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_timestamp
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_udp_timeout
+-rw-r--r--    1 root     root             0 Dec  1 19:33 /host-proc/sys/net/netfilter/nf_conntrack_udp_timeout_stream
+45
+65536

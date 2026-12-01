@@ -1,0 +1,12 @@
+694 685 252:1 / /host ro,relatime master:1 - ext4 /dev/vda1 rw,discard,errors=remount-ro
+695 694 0:5 / /host/dev ro,nosuid,relatime master:2 - devtmpfs udev rw,size=984336k,nr_inodes=246084,mode=755,inode64
+696 695 0:25 / /host/dev/pts ro,nosuid,noexec,relatime master:3 - devpts devpts rw,gid=5,mode=620,ptmxmode=000
+697 695 0:27 / /host/dev/shm ro,nosuid,nodev master:4 - tmpfs tmpfs rw,inode64
+698 695 0:33 / /host/dev/hugepages ro,relatime master:14 - hugetlbfs hugetlbfs rw,pagesize=2M
+699 695 0:20 / /host/dev/mqueue ro,nosuid,nodev,noexec,relatime master:15 - mqueue mqueue rw
+700 694 0:26 / /host/run ro,nosuid,nodev,noexec,relatime master:5 - tmpfs tmpfs rw,size=201072k,mode=755,inode64
+701 700 0:28 / /host/run/lock ro,nosuid,nodev,noexec,relatime master:6 - tmpfs tmpfs rw,size=5120k,inode64
+702 700 0:35 / /host/run/credentials/systemd-sysusers.service ro,nosuid,nodev,noexec,relatime master:20 - ramfs none rw,mode=700
+703 700 0:26 /snapd/ns /host/run/snapd/ns ro,nosuid,nodev,noexec,relatime - tmpfs tmpfs rw,size=201072k,mode=755,inode64
+704 700 0:44 / /host/run/user/1001 ro,nosuid,nodev,relatime master:186 - tmpfs tmpfs rw,size=201068k,nr_inodes=50267,mode=700,uid=1001,gid=1001,inode64
+705 700 0:4 net:[4026532534] /host/run/docker/netns/0be61c90b5ed ro master:220 - nsfs nsfs rw
